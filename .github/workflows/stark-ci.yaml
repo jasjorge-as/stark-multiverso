@@ -1,0 +1,38 @@
+name: STARK -Control Multiverso
+on:
+  push:
+    branches:
+        - main
+  pull_request:
+    branches:
+        - main
+  
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar-multiverso:
+    name: comprobar seguridad del multiverso
+    runs-on: ubuntu-latest
+    steps:
+      - name: descargar repositorio
+        uses: actions/checkout@v6
+
+      - name: instalacion python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: mostrar informacion
+        run: |
+         echo "iniciando stark-ci"
+         python --version
+         echo "verificando el multiverso"
+      
+      - name: ejecutar pruebas
+        run: python -m unittest discover tests -v
+
+      - name: mision completada
+        run: echo "el multiverso ha superado las pruebas"
